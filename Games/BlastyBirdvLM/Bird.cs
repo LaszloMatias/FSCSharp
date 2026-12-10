@@ -43,10 +43,10 @@ namespace BlastyBirdvLM
 
             if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space))
             {
-                YVelocity = -100;
+                YVelocity = -300;
             }
 
-            Location = Location.Move(Go.Up, YVelocity * delta);
+            //Location = Location.Move(Go.Down, YVelocity * delta);
 
         }
         #endregion
