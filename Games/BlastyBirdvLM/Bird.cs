@@ -39,13 +39,22 @@ namespace BlastyBirdvLM
 
         public override void Update(float delta)
         {
-            
+            YVelocity += 15;
+
+            if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space))
+            {
+                YVelocity = -100;
+            }
+
+            Location = Location.Move(Go.Up, YVelocity * delta);
+
         }
         #endregion
 
         #region Properties
         public Vector2 Location { get; set; }
         public AnimatedTilesSprite Body { get; set; }
+        public float YVelocity { get; set; }
         #endregion
     }
 }
