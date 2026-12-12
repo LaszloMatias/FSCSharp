@@ -46,7 +46,7 @@ namespace BlastyBirdvLM
                 YVelocity = -300;
             }
 
-            //Location = Location.Move(Go.Down, YVelocity * delta);
+            Location = Location.Move(Go.Down, YVelocity * delta);
 
         }
         #endregion
