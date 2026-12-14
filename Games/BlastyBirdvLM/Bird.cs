@@ -44,10 +44,7 @@ namespace BlastyBirdvLM
             { 
                 IsInGameOverMode = true;
                 BlastyBirdvLMGame.Current.PlaySound("Resources/deathsound.mp3");
-                Body.StopAnimation();
                 throw new GameOverException ("You crashed and lose!", 0.5f);
-                var spriteTexture = Raylib.LoadTexture("Resources/deadBird.png");
-                DeadBird = new Sprite(spriteTexture);
             }
 
             YVelocity += 15;
