@@ -26,7 +26,8 @@ namespace BlastyBirdvLM
             Body = new AnimatedTilesSprite(tilesTexture, frames.ToArray(), size, 0.125f, 0.5f);
             Body.StartAnimation(true);
 
-
+            var deadTexture = Raylib.LoadTexture("Resources/deadBird.png");
+            DeadBirdBody = new Sprite(deadTexture, 0.06f);
         }
         #endregion
 
@@ -34,7 +35,8 @@ namespace BlastyBirdvLM
         public override void Draw(float delta)
         {
             //Body.DrawAllTiles();
-            Body.DrawAnimation(Location, delta);
+            if (!IsInGameOverMode) Body.DrawAnimation(Location, delta);
+            else DeadBirdBody.Draw(Location.Move(Go.Down, 15));
         }
 
         public override void Update(float delta)
@@ -44,7 +46,7 @@ namespace BlastyBirdvLM
             { 
                 IsInGameOverMode = true;
                 BlastyBirdvLMGame.Current.PlaySound("Resources/deathsound.mp3");
-                throw new GameOverException ("You crashed and lose!", 0.5f);
+                throw new GameOverException("You crashed and lose!", 1.0f);
             }
 
             YVelocity += 15;
@@ -55,7 +57,7 @@ namespace BlastyBirdvLM
                 BlastyBirdvLMGame.Current.PlaySound("Resources/swoosh.wav");
             }
 
-            Location = Location.Move(Go.Down, YVelocity * delta);
+            if(!IsInGameOverMode) Location = Location.Move(Go.Down, YVelocity * delta);
 
         }
         #endregion
@@ -63,9 +65,9 @@ namespace BlastyBirdvLM
         #region Properties
         public Vector2 Location { get; set; }
         public AnimatedTilesSprite Body { get; set; }
+        public Sprite DeadBirdBody { get; set; }
         public float YVelocity { get; set; }
         public bool IsInGameOverMode { get; set; }
-        public Sprite DeadBird { get; set; }
         #endregion
     }
 }
